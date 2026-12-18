@@ -1,0 +1,1 @@
+CREATE TABLE delivery_shares(tenant_id TEXT NOT NULL,job_id TEXT NOT NULL,release_id TEXT NOT NULL,audience TEXT NOT NULL CHECK(audience IN ('ordering','customer')),expires_at TEXT NOT NULL,revoked_at TEXT,PRIMARY KEY(tenant_id,release_id,audience),FOREIGN KEY(tenant_id,job_id) REFERENCES jobs(tenant_id,id),FOREIGN KEY(tenant_id,release_id) REFERENCES releases(tenant_id,id));

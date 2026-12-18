@@ -1,0 +1,14 @@
+# V8.3.3 — Creative review & feedback
+
+The product owner has prioritized the operational workflow; the creative editor is a nice-to-have and its further development is deferred to the end of the roadmap. The existing editor remains unchanged (regression coverage only).
+
+- Preview matching creative variants at native viewport dimensions, scaled as a unit for narrow screens; select all or a specific language/format.
+- Compare an earlier authorized version against the selected version of the same language and format. The draggable wipe and keyboard range control adjust from 0 to 100%; replay restarts the previews. File diff uses exact immutable manifest hashes, indicating new, removed and modified files. Missing matches are reported rather than comparing unrelated variants.
+- Simulate local wall-clock date/time in UTC or an available workspace/browser timezone. Reject nonexistent and ambiguous DST times, requiring an exact UTC instant in those cases. The temporary sandbox-only shim supplies the simulated JS clock (advancing with elapsed real time). Reset restores live time. No creative bytes, hashes, review approvals, job deadlines or server clock are modified.
+- Click the creative (or use keyboard center placement) to attach a normalized pin; open an existing pin to read the note and restore saved simulation context. Filter feedback by exact version, creative pair and status. General feedback and historical records remain usable. New anchor validation requires both coordinates or neither.
+- Add a per-format, session-local safe-zone margin for visual QA; these are indicative rectangular guides, not approved channel safe-zone profiles.
+- Exact review-target and allowed comment versions are derived server-side. The UI only offers annotation for commentable versions; approval confirmation identifies the exact current version/hash and requests normal live review before approval if simulation, comparison or a historical preview is selected.
+- Additive migration 007 stores optional per-comment simulated UTC instant. Existing comments retain their coordinates, visibility and moderation; old values receive NULL for the new field. No new dependencies.
+- No changes to the draft editor, automatic QA engine or export targets in this increment. Existing QA and release-lock protections continue to apply.
+
+Limitations: the simulation is for HTML entry points and supported browser date APIs; static creatives, external services (blocked by sandbox), platform clocks, browser timezone-dependent local getters and arbitrary creative-owned time libraries are not emulated. Selected timezone determines the precise UTC starting instant, not the browser execution timezone. No platform-specific ad-network QA certification is asserted. Existing preview remains an authenticated same-origin broker with an opaque sandbox; a separate preview host remains production-readiness work.

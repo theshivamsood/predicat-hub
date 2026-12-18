@@ -1,0 +1,19 @@
+# V8.3.5 — Delivery and role clarity
+Application version 1.0.5. Native Node 24 + SQLite, no Docker or new dependencies. The creative editor remains deferred.
+
+## User-facing changes
+- Group demo accounts under Production studio, Customers and Administration. Production Manager, Creative Developer, Agency Account Manager / Direct Client, Account Manager — Colleague (demo only), Advertiser / End Client, Workspace Administrator, SaaS Administrator and Second Studio (demo only). Team & access and user profile display the business-friendly names. Internal authorization enums, user IDs, membership, email addresses and passwords are unchanged.
+- Local demo loopback requests (without proxy trust) have higher routine request budgets: 3,000 API requests/min and 2,000 authentication requests/15 min; all other deployments retain 600/min and 100/15 min. Failed passwords retain 10/15 min; 429 returns a retry duration and Retry-After.
+- A QA target profile now includes delivery configuration. Set variant ZIP or folder layout, naming template (language and format required), fallback policy and maximum size. Updates append a new target version; jobs freeze the whole profile.
+- When final candidate is submitted, each required target variant is verified; missing/invalid required fallbacks prevent approval. Uploaded fallback or a static PNG/JPEG/GIF entry can be exported. A target explicitly set to generate if missing can use the exact passing live QA end-frame PNG. No simulated/stale/failing QA evidence is used. Generated fallback origin and SHA are visible in the candidate readiness summary and locked manifest.
+- Final approval freezes the manifest for each target in the same transaction as the release lock. Every download verifies the source approval/hash, all manifest entries and exact source bytes. Each target has its own ZIP, and an all-target ZIP contains only the target ZIPs and bundle manifest. Exact approved entry names and relative paths are preserved. Export attempts and actual archive SHA-256 are appended to immutable history; unchanged plans give reproducible archives. An existing pre-009 locked release still downloads in its original layout.
+- Customer downloads require delivered release + effective share, and are tenant/client/role scoped. The account manager may explicitly share and revoke delivered packages with the advertiser. Once copied outside the system, a file cannot be recalled.
+
+## Known limitations and decisions
+- Generic packaging is configurable; the HUB baseline is an internal fixture, not certified for AEM, GAM, Xandr, Adnami or GumGum. Real target specifications/fixtures and provider integrations are required before claiming compliance.
+- Generation is on demand from stored approved bytes and bounded in memory, one export at a time; no asynchronous worker, cloud transfer, external test automation, Idempotency-Key replay or persisted ZIP BLOB. Attempts are recorded as successful server export generation, not receipt by a customer. Attempt/time/ZIP SHA live in immutable history and HTTP headers to keep the ZIP deterministic. Validation of the delivery plan occurs before final approval and delivery; no separate generated-fallback visual sign-off is provided. Production browser QA remains disabled; produced screenshots can be carried from local QA, while production needs uploaded fallback or a future hardened worker.
+- Existing jobs retain their immutable original target configuration and get the generic delivery default if no delivery configuration was originally stored; already locked releases retain the original bundle.
+- Windows native installation was not independently verified; Linux implementation/testing only.
+
+## Next
+Production planning, developer workload/capacity, estimated versus actual hours and profitability, client billing, notifications/collaboration; Editor last.

@@ -1,0 +1,39 @@
+{
+  "name": "predicat-hub",
+  "version": "1.0.11",
+  "description": "Multi-tenant creative production and approval workspace",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test --test-concurrency=1",
+    "check": "node scripts/check.js",
+    "backup": "node scripts/backup.js",
+    "test:browser": "node scripts/browser-smoke.js",
+    "provision:owner": "node scripts/provision-owner.js",
+    "start:local": "node --env-file-if-exists=.env src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jose": "^6.3.1",
+    "multer": "^2.5.0",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "playwright-core": "^1.66.0"
+  }
+}

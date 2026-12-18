@@ -1,0 +1,23 @@
+# Optional single-instance production deployment. Requires a separate trusted
+# TLS reverse proxy forwarding to 127.0.0.1:8080 and setting X-Forwarded-Proto.
+services:
+  hub:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      DB_PATH: /data/hub.sqlite
+      HOST: 0.0.0.0
+      TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - hub-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    init: true
+volumes:
+  hub-data:
